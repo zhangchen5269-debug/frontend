@@ -1,0 +1,381 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  * {
+    @apply border-base-200;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-base-0 text-base-900;
+    @apply dark:bg-base-900 dark:text-base-50;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    line-height: 1.5;
+  }
+
+  ::selection {
+    @apply bg-primary-500/20 text-primary-900;
+    @apply dark:bg-primary-500/30 dark:text-primary-100;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-base-300 rounded-full;
+    @apply dark:bg-base-700;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-base-400;
+    @apply dark:bg-base-600;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+}
+
+@layer components {
+  .container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-sm {
+    @apply mx-auto max-w-3xl px-4 sm:px-6;
+  }
+
+  .container-lg {
+    @apply mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .surface {
+    @apply bg-base-0 dark:bg-base-900;
+  }
+
+  .surface-secondary {
+    @apply bg-base-50 dark:bg-base-800;
+  }
+
+  .surface-tertiary {
+    @apply bg-base-100 dark:bg-base-700;
+  }
+
+  .text-primary {
+    @apply text-base-900 dark:text-base-50;
+  }
+
+  .text-secondary {
+    @apply text-base-600 dark:text-base-400;
+  }
+
+  .text-tertiary {
+    @apply text-base-500 dark:text-base-500;
+  }
+
+  .border-default {
+    @apply border-base-200 dark:border-base-700;
+  }
+
+  .border-subtle {
+    @apply border-base-100 dark:border-base-800;
+  }
+
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:ring-offset-2;
+    @apply dark:focus:ring-offset-base-900;
+  }
+
+  .transition-default {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  .glass {
+    @apply bg-base-0/80 backdrop-blur-md;
+    @apply dark:bg-base-900/80;
+  }
+
+  .glass-subtle {
+    @apply bg-base-0/60 backdrop-blur-sm;
+    @apply dark:bg-base-900/60;
+  }
+
+  .gradient-mask {
+    mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  }
+
+  .gradient-mask-x {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .skeleton {
+    @apply bg-base-200 dark:bg-base-700 rounded animate-pulse;
+  }
+
+  .card {
+    @apply bg-base-0 dark:bg-base-800 rounded-xl shadow-soft border border-base-200 dark:border-base-700;
+  }
+
+  .card-interactive {
+    @apply card transition-default hover:shadow-md hover:border-base-300 dark:hover:border-base-600;
+  }
+
+  .input-base {
+    @apply w-full h-10 px-3 text-sm rounded-lg;
+    @apply bg-base-0 dark:bg-base-800;
+    @apply border border-base-300 dark:border-base-600;
+    @apply text-base-900 dark:text-base-100;
+    @apply placeholder:text-base-400 dark:placeholder:text-base-500;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .button-base {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply h-10 px-4 text-sm font-medium rounded-lg;
+    @apply transition-default;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .button-primary {
+    @apply button-base;
+    @apply bg-primary-500 text-white;
+    @apply hover:bg-primary-600;
+    @apply focus:ring-primary-500;
+    @apply dark:bg-primary-600 dark:hover:bg-primary-500;
+  }
+
+  .button-secondary {
+    @apply button-base;
+    @apply bg-base-100 text-base-900;
+    @apply hover:bg-base-200;
+    @apply focus:ring-base-400;
+    @apply dark:bg-base-800 dark:text-base-100 dark:hover:bg-base-700;
+  }
+
+  .button-ghost {
+    @apply button-base;
+    @apply bg-transparent text-base-600;
+    @apply hover:bg-base-100 hover:text-base-900;
+    @apply focus:ring-base-400;
+    @apply dark:text-base-400 dark:hover:bg-base-800 dark:hover:text-base-100;
+  }
+
+  .button-outline {
+    @apply button-base;
+    @apply bg-transparent text-base-900;
+    @apply border-2 border-base-300;
+    @apply hover:bg-base-100 hover:border-base-400;
+    @apply focus:ring-base-400;
+    @apply dark:text-base-100 dark:border-base-600 dark:hover:bg-base-800 dark:hover:border-base-500;
+  }
+
+  .button-destructive {
+    @apply button-base;
+    @apply bg-semantic-error text-white;
+    @apply hover:bg-red-600;
+    @apply focus:ring-red-500;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-100 text-primary-700;
+    @apply dark:bg-primary-900/30 dark:text-primary-300;
+  }
+
+  .badge-success {
+    @apply badge bg-accent-100 text-accent-700;
+    @apply dark:bg-accent-900/30 dark:text-accent-300;
+  }
+
+  .badge-warning {
+    @apply badge bg-yellow-100 text-yellow-700;
+    @apply dark:bg-yellow-900/30 dark:text-yellow-300;
+  }
+
+  .badge-error {
+    @apply badge bg-red-100 text-red-700;
+    @apply dark:bg-red-900/30 dark:text-red-300;
+  }
+
+  .divider {
+    @apply w-full h-px bg-base-200 dark:bg-base-700;
+  }
+
+  .divider-vertical {
+    @apply w-px h-full bg-base-200 dark:bg-base-700;
+  }
+
+  .dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .dot-primary {
+    @apply dot bg-primary-500;
+  }
+
+  .dot-success {
+    @apply dot bg-semantic-success;
+  }
+
+  .dot-warning {
+    @apply dot bg-semantic-warning;
+  }
+
+  .dot-error {
+    @apply dot bg-semantic-error;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .truncate-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-left {
+    padding-left: env(safe-area-inset-left);
+  }
+
+  .safe-right {
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .safe-x {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .safe-y {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-all {
+    padding-top: env(safe-area-inset-top);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+  }
+}
