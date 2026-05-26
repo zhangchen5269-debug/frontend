@@ -89,6 +89,7 @@ export interface UserProfile extends User {
 export interface UserPublic {
   id: string;
   username: string;
+  name?: string;
   avatar?: string;
   role: UserRole;
   joinedAt: string;

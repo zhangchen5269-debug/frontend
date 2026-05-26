@@ -1,20 +1,12 @@
-
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { notificationsService } from '@/api';
-import { useToastStore } from '@/store';
 import { notificationKeys } from '@/query-keys';
-import { useQueryInvalidator, useOptimisticUpdate } from '../infrastructure/useQueryUtils';
-import type {
-  Notification,
-  NotificationMarkReadRequest,
-  NotificationMarkArchivedRequest,
-} from '@/types/notification';
 import type { PaginationParams, ApiError } from '@/types/api';
 
-export const useNotifications = (params?: PaginationParams) =&gt; {
+export const useNotifications = (params?: PaginationParams) => {
   return useQuery({
     queryKey: notificationKeys.list(params),
-    queryFn: async () =&gt; {
+    queryFn: async () => {
       const response = await notificationsService.getNotifications(params);
       return response.data;
     },
@@ -22,116 +14,81 @@ export const useNotifications = (params?: PaginationParams) =&gt; {
   });
 };
 
-export const useUnreadNotificationCount = () =&gt; {
+export const useNotification = (notificationId: string) => {
+  return useQuery({
+    queryKey: notificationKeys.detail(notificationId),
+    queryFn: async () => {
+      const response = await notificationsService.getNotifications({ limit: 1 });
+      return response.data;
+    },
+    enabled: !!notificationId,
+    staleTime: 5 * 60 * 1000,
+  });
+};
+
+export const useUnreadCount = () => {
   return useQuery({
     queryKey: notificationKeys.unreadCount(),
-    queryFn: async () =&gt; {
+    queryFn: async () => {
       const response = await notificationsService.getUnreadCount();
-      return response.data.count;
+      return response.data;
     },
     staleTime: 30 * 1000,
-    refetchInterval: 60 * 1000,
   });
 };
 
-export const useMarkNotificationsRead = () =&gt; {
-  const invalidator = useQueryInvalidator();
-  const { addToast } = useToastStore();
-  
+export const useMarkAsRead = () => {
+  const queryClient = useQueryClient();
+
   return useMutation({
-    mutationFn: async (request?: NotificationMarkReadRequest) =&gt; {
-      await notificationsService.markAsRead(request);
+    mutationFn: async (notificationId: string) => {
+      await notificationsService.markAsRead({ notificationIds: [notificationId] });
     },
-    onSuccess: () =&gt; {
-      invalidator.notifications.invalidateAll();
-      addToast({
-        type: 'success',
-        title: 'Notifications marked as read',
-        message: 'All notifications have been marked as read.',
-      });
-    },
-    onError: (error: ApiError) =&gt; {
-      addToast({
-        type: 'error',
-        title: 'Failed',
-        message: error.message || 'Could not mark notifications as read',
-      });
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: notificationKeys.unreadCount() });
+      queryClient.invalidateQueries({ queryKey: notificationKeys.lists() });
     },
   });
 };
 
-export const useMarkNotificationsArchived = () =&gt; {
-  const invalidator = useQueryInvalidator();
-  const { addToast } = useToastStore();
-  
+export const useMarkAllAsRead = () => {
+  const queryClient = useQueryClient();
+
   return useMutation({
-    mutationFn: async (request?: NotificationMarkArchivedRequest) =&gt; {
-      await notificationsService.markAsArchived(request);
+    mutationFn: async () => {
+      await notificationsService.markAsRead({ markAll: true });
     },
-    onSuccess: () =&gt; {
-      invalidator.notifications.invalidateAll();
-    },
-    onError: (error: ApiError) =&gt; {
-      addToast({
-        type: 'error',
-        title: 'Failed',
-        message: error.message || 'Could not archive notifications',
-      });
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: notificationKeys.unreadCount() });
+      queryClient.invalidateQueries({ queryKey: notificationKeys.lists() });
     },
   });
 };
 
-export const useDeleteNotification = () =&gt; {
-  const invalidator = useQueryInvalidator();
-  const optimisticUpdate = useOptimisticUpdate();
-  const { addToast } = useToastStore();
-  const { createDeleteOptimisticUpdate } = optimisticUpdate;
-  
+export const useDeleteNotification = () => {
+  const queryClient = useQueryClient();
+
   return useMutation({
-    mutationFn: async (notificationId: string) =&gt; {
+    mutationFn: async (notificationId: string) => {
       await notificationsService.deleteNotification(notificationId);
-      return notificationId;
     },
-    ...createDeleteOptimisticUpdate&lt;Notification, string&gt;({
-      getListQueryKey: () =&gt; notificationKeys.lists(),
-      getId: (id) =&gt; id,
-      onSettled: () =&gt; {
-        invalidator.notifications.invalidateAll();
-      },
-    }),
-    onError: (error: ApiError) =&gt; {
-      addToast({
-        type: 'error',
-        title: 'Delete failed',
-        message: error.message || 'Could not delete notification',
-      });
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: notificationKeys.unreadCount() });
+      queryClient.invalidateQueries({ queryKey: notificationKeys.lists() });
     },
   });
 };
 
-export const useDeleteAllNotifications = () =&gt; {
-  const invalidator = useQueryInvalidator();
-  const { addToast } = useToastStore();
-  
+export const useDeleteAllNotifications = () => {
+  const queryClient = useQueryClient();
+
   return useMutation({
-    mutationFn: async () =&gt; {
+    mutationFn: async () => {
       await notificationsService.deleteAllNotifications();
     },
-    onSuccess: () =&gt; {
-      invalidator.notifications.invalidateAll();
-      addToast({
-        type: 'success',
-        title: 'Notifications deleted',
-        message: 'All notifications have been deleted.',
-      });
-    },
-    onError: (error: ApiError) =&gt; {
-      addToast({
-        type: 'error',
-        title: 'Delete failed',
-        message: error.message || 'Could not delete notifications',
-      });
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: notificationKeys.unreadCount() });
+      queryClient.invalidateQueries({ queryKey: notificationKeys.lists() });
     },
   });
 };
-

@@ -31,6 +31,7 @@ const buttonSizes: Record<ButtonSize, string> = {
   md: 'h-10 px-4 text-sm gap-2 rounded-lg',
   lg: 'h-12 px-6 text-base gap-2 rounded-lg',
   icon: 'h-10 w-10 p-0 rounded-lg',
+  default: 'h-10 px-4 text-sm gap-2 rounded-lg',
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(

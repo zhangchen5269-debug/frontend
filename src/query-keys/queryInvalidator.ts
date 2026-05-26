@@ -1,8 +1,6 @@
 import { QueryClient, QueryKey } from '@tanstack/react-query';
-import { authKeys, itemKeys, commentKeys, notificationKeys, isQueryKeyMatch } from './index';
-import type { Item, ItemSearchParams } from '@/types/item';
-import type { Comment } from '@/types/comment';
-import type { Notification } from '@/types/notification';
+import { authKeys, itemKeys, commentKeys, notificationKeys, isQueryKeyMatch } from '@/query-keys';
+import type { ItemSearchParams } from '@/types/item';
 import type { PaginationParams } from '@/types/api';
 
 /**
@@ -44,10 +42,10 @@ export class QueryInvalidator {
   /**
    * Generic invalidation by query key
    */
-  invalidateByKey = (
+  invalidateByKey(
     key: QueryKey,
     options: InvalidationOptions = { strategy: InvalidationStrategy.EXACT }
-  ): InvalidationResult => {
+  ): InvalidationResult {
     const invalidatedQueries: string[] = [];
     const queryCache = this.client.getQueryCache();
     const queries = queryCache.findAll();
@@ -79,7 +77,7 @@ export class QueryInvalidator {
       invalidatedKeys: invalidatedQueries.length,
       invalidatedQueries,
     };
-  };
+  }
 
   /**
    * Auth-related invalidations
@@ -88,7 +86,7 @@ export class QueryInvalidator {
     /**
      * Invalidate user profile and related auth queries
      */
-    invalidateProfile = (): InvalidationResult => {
+    invalidateProfile: (): InvalidationResult => {
       return this.invalidateByKey(authKeys.profile(), {
         strategy: InvalidationStrategy.PREFIX,
       });
@@ -97,7 +95,7 @@ export class QueryInvalidator {
     /**
      * Invalidate auth-related queries on login/logout
      */
-    invalidateAllAuth = (): InvalidationResult => {
+    invalidateAllAuth: (): InvalidationResult => {
       return this.invalidateByKey(authKeys.all(), {
         strategy: InvalidationStrategy.ALL,
       });
@@ -106,7 +104,7 @@ export class QueryInvalidator {
     /**
      * Invalidate user-related queries
      */
-    invalidateAvatar = (): InvalidationResult => {
+    invalidateAvatar: (): InvalidationResult => {
       return this.invalidateByKey(authKeys.avatar.all(), {
         strategy: InvalidationStrategy.PREFIX,
       });
@@ -120,7 +118,7 @@ export class QueryInvalidator {
     /**
      * Invalidate item lists (all item-related queries)
      */
-    invalidateAllItems = (): InvalidationResult => {
+    invalidateAllItems: (): InvalidationResult => {
       return this.invalidateByKey(itemKeys.all(), {
         strategy: InvalidationStrategy.ALL,
       });
@@ -129,7 +127,7 @@ export class QueryInvalidator {
     /**
      * Invalidate a specific item and related queries
      */
-    invalidateItem = (itemId: string): InvalidationResult => {
+    invalidateItem: (itemId: string): InvalidationResult => {
       const results: InvalidationResult[] = [];
       results.push(this.invalidateByKey(itemKeys.detail(itemId), { 
         strategy: InvalidationStrategy.PREFIX }));
@@ -146,7 +144,7 @@ export class QueryInvalidator {
     /**
      * Invalidate all item lists
      */
-    invalidateItemLists = (filters?: ItemSearchParams & PaginationParams): InvalidationResult => {
+    invalidateItemLists: (filters?: ItemSearchParams & PaginationParams): InvalidationResult => {
       if (filters) {
         return this.invalidateByKey(itemKeys.list(filters), {
           strategy: InvalidationStrategy.PREFIX,
@@ -160,7 +158,7 @@ export class QueryInvalidator {
     /**
      * Invalidate my items
      */
-    invalidateMyItems = (): InvalidationResult => {
+    invalidateMyItems: (): InvalidationResult => {
       return this.invalidateByKey(itemKeys.my.all(), {
         strategy: InvalidationStrategy.ALL,
       });
@@ -169,7 +167,7 @@ export class QueryInvalidator {
     /**
      * Invalidate bookmarks
      */
-    invalidateBookmarks = (): InvalidationResult => {
+    invalidateBookmarks: (): InvalidationResult => {
       return this.invalidateByKey(itemKeys.bookmarks.all(), {
         strategy: InvalidationStrategy.ALL,
       });
@@ -178,7 +176,7 @@ export class QueryInvalidator {
     /**
      * Invalidate search results
      */
-    invalidateSearch = (): InvalidationResult => {
+    invalidateSearch: (): InvalidationResult => {
       return this.invalidateByKey(itemKeys.searches(), {
         strategy: InvalidationStrategy.ALL,
       });
@@ -192,7 +190,7 @@ export class QueryInvalidator {
     /**
      * Invalidate all comments
      */
-    invalidateAllComments = (): InvalidationResult => {
+    invalidateAllComments: (): InvalidationResult => {
       return this.invalidateByKey(commentKeys.all(), {
         strategy: InvalidationStrategy.ALL,
       });
@@ -201,7 +199,7 @@ export class QueryInvalidator {
     /**
      * Invalidate comments for a specific item
      */
-    invalidateCommentsForItem = (itemId: string): InvalidationResult => {
+    invalidateCommentsForItem: (itemId: string): InvalidationResult => {
       return this.invalidateByKey(commentKeys.forItem.all(itemId), {
         strategy: InvalidationStrategy.ALL,
       });
@@ -210,7 +208,7 @@ export class QueryInvalidator {
     /**
      * Invalidate a specific comment
      */
-    invalidateComment = (commentId: string, itemId: string): InvalidationResult => {
+    invalidateComment: (commentId: string, itemId: string): InvalidationResult => {
       const results: InvalidationResult[] = [];
       results.push(this.invalidateByKey(commentKeys.detail(commentId), {
         strategy: InvalidationStrategy.PREFIX,
@@ -234,7 +232,7 @@ export class QueryInvalidator {
     /**
      * Invalidate all notifications
      */
-    invalidateAllNotifications = (): InvalidationResult => {
+    invalidateAllNotifications: (): InvalidationResult => {
       return this.invalidateByKey(notificationKeys.all(), {
         strategy: InvalidationStrategy.ALL,
       });
@@ -243,7 +241,7 @@ export class QueryInvalidator {
     /**
      * Invalidate notification list
      */
-    invalidateNotificationList = (): InvalidationResult => {
+    invalidateNotificationList: (): InvalidationResult => {
       return this.invalidateByKey(notificationKeys.lists(), {
         strategy: InvalidationStrategy.PREFIX,
       });
@@ -252,7 +250,7 @@ export class QueryInvalidator {
     /**
      * Invalidate unread count
      */
-    invalidateUnreadCount = (): InvalidationResult => {
+    invalidateUnreadCount: (): InvalidationResult => {
       return this.invalidateByKey(notificationKeys.unreadCount.all(), {
         strategy: InvalidationStrategy.PREFIX,
       });
@@ -262,40 +260,40 @@ export class QueryInvalidator {
   /**
    * Invalidate all queries (use carefully!)
    */
-  invalidateEverything = (): InvalidationResult => {
+  invalidateEverything(): InvalidationResult {
     this.client.clear();
     return {
       success: true,
       invalidatedKeys: -1,
       invalidatedQueries: [],
     };
-  };
+  }
 
   /**
    * Cancel all pending queries
    */
-  cancelAllPending = (): void => {
+  cancelAllPending(): void {
     const queryCache = this.client.getQueryCache();
     const queries = queryCache.findAll();
     
     for (const query of queries) {
       this.client.cancelQueries({ queryKey: query.queryKey });
     }
-  };
+  }
 
   /**
    * Remove specific query from cache
    */
-  removeFromCache = (key: QueryKey): void => {
+  removeFromCache(key: QueryKey): void {
     this.client.removeQueries({ queryKey: key });
-  };
+  }
 
   /**
    * Reset query to initial data
    */
-  resetQuery = (key: QueryKey): void => {
+  resetQuery(key: QueryKey): void {
     this.client.resetQueries({ queryKey: key });
-  };
+  }
 }
 
 /**

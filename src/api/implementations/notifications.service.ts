@@ -1,4 +1,4 @@
-import { axiosInstance } from '../http';
+import { axiosInstance } from '@/api/http';
 import type {
   ApiSuccessResponse,
   ApiPaginatedResponse,
@@ -6,7 +6,7 @@ import type {
 } from '@/types/api';
 import type {
   NotificationsService,
-} from '../services';
+} from '@/api/services';
 import type {
   Notification,
   NotificationCreateRequest,

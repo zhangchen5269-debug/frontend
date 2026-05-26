@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, ReactNode, useCallback } from 'react';
-import { useAuthStore } from '../store/authStore';
-import { authSyncManager, AuthAction } from '../AuthSyncManager';
-import { authActionService } from '../services/authActionService';
+import { useAuthStore } from '@/auth/store/authStore';
+import { authSyncManager, AuthAction } from '@/auth/AuthSyncManager';
+import { authActionService } from '@/auth/services/authActionService';
 import type { User } from '@/types';
 
 interface LoginCredentials {

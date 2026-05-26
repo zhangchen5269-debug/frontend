@@ -1,32 +1,21 @@
 import { useToastStore } from '@/store/useToastStore'
-import type { Notification } from '@/types'
-
-type ToastType = 'success' | 'error' | 'warning' | 'info'
-
-interface ToastOptions {
-  title: string
-  message?: string
-  duration?: number
-}
+import type { ToastOptions } from '@/types/toast'
 
 export function useToast() {
   const { addToast, removeToast, clearToasts } = useToastStore()
 
   const toast = {
     success: (options: ToastOptions) => {
-      addToast({ type: 'success', ...options })
+      return addToast({ type: 'success', ...options })
     },
     error: (options: ToastOptions) => {
-      addToast({ type: 'error', ...options })
+      return addToast({ type: 'error', ...options })
     },
     warning: (options: ToastOptions) => {
-      addToast({ type: 'warning', ...options })
+      return addToast({ type: 'warning', ...options })
     },
     info: (options: ToastOptions) => {
-      addToast({ type: 'info', ...options })
-    },
-    custom: (notification: Omit<Notification, 'id'>) => {
-      addToast(notification)
+      return addToast({ type: 'info', ...options })
     },
   }
 

@@ -1,3 +1,6 @@
-
-// Item components will be exported here
-
+export { ItemImage } from './ItemImage'
+export { ItemStatusBadge, ItemTypeBadge, ItemPriorityBadge } from './ItemStatus'
+export { ItemMeta, ItemReward, ItemTags } from './ItemMeta'
+export { ItemActions, ItemQuickActions } from './ItemActions'
+export { ItemCard, ItemCardSkeleton } from './ItemCard'
+export { ItemGrid, ItemListContainer } from './ItemGrid'

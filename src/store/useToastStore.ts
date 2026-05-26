@@ -1,34 +1,29 @@
 import { create } from 'zustand'
-import type { Notification } from '@/types'
+import type { Toast, ToastStore } from '@/types/toast'
 
-interface ToastState {
-  toasts: Notification[]
-}
-
-interface ToastActions {
-  addToast: (toast: Omit<Notification, 'id'>) => void
-  removeToast: (id: string) => void
-  clearToasts: () => void
-}
-
-export const useToastStore = create<ToastState & ToastActions>((set) => ({
+export const useToastStore = create<ToastStore>((set, get) => ({
   toasts: [],
 
   addToast: (toast) => {
     const id = `toast-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
-    const newToast: Notification = { ...toast, id }
+    const newToast: Toast = { 
+      ...toast, 
+      id,
+      createdAt: Date.now(),
+    }
 
     set((state) => ({
       toasts: [...state.toasts, newToast],
     }))
 
-    if (toast.duration !== 0) {
+    const duration = toast.duration ?? 5000
+    if (duration > 0) {
       setTimeout(() => {
-        set((state) => ({
-          toasts: state.toasts.filter((t) => t.id !== id),
-        }))
-      }, toast.duration || 5000)
+        get().removeToast(id)
+      }, duration)
     }
+
+    return id
   },
 
   removeToast: (id) =>
@@ -38,3 +33,5 @@ export const useToastStore = create<ToastState & ToastActions>((set) => ({
 
   clearToasts: () => set({ toasts: [] }),
 }))
+
+export { useToastStore as default }

@@ -1,4 +1,4 @@
-import { axiosInstance, createFormData } from '../http';
+import { axiosInstance, createFormData } from '@/api/http';
 import type {
   ApiSuccessResponse,
   ApiPaginatedResponse,
@@ -6,7 +6,7 @@ import type {
 } from '@/types/api';
 import type {
   CommentsService,
-} from '../services';
+} from '@/api/services';
 import type {
   Comment,
   CommentCreateRequest,

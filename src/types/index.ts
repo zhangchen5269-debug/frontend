@@ -4,3 +4,6 @@ export * from './comment';
 export * from './notification';
 export * from './api';
 export * from './state';
+export * from './toast';
+export * from './component';
+export * from './modal';

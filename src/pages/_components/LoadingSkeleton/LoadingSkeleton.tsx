@@ -1,7 +1,7 @@
 import { forwardRef, type HTMLAttributes } from 'react'
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
-import { ANIMATION_DURATIONS } from '../types'
+import { ANIMATION_DURATIONS } from '@/pages/_components/types'
 
 export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
   variant?: 'text' | 'circular' | 'rectangular' | 'rounded'

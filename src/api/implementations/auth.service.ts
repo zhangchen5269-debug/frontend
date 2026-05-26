@@ -1,12 +1,13 @@
 import axios from 'axios';
-import { axiosInstance, createFormData } from './http';
+// 修正导入路径：http.ts 在 src/api/ 目录，而不是 src/api/implementations/ 目录
+import { axiosInstance, createFormData } from '@/api/http';
 import type {
   ApiSuccessResponse,
 } from '@/types/api';
 import type {
   AuthService,
   UserService,
-} from './services';
+} from '@/api/services';
 import type {
   LoginRequest,
   RegisterRequest,

@@ -2,7 +2,7 @@ import { type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui'
-import { ANIMATION_DURATIONS } from '../types'
+import { ANIMATION_DURATIONS } from '@/pages/_components/types'
 
 // ============================================
 // EMPTY STATE

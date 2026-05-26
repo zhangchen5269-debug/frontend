@@ -1,7 +1,11 @@
-export { authKeys } from './authKeys';
-export { itemKeys } from './itemsKeys';
-export { commentKeys } from './commentsKeys';
-export { notificationKeys } from './notificationsKeys';
+import { authKeys } from './authKeys';
+import { itemKeys } from './itemsKeys';
+import { commentKeys } from './commentsKeys';
+import { notificationKeys } from './notificationsKeys';
+
+export { authKeys, itemKeys, commentKeys, notificationKeys };
+
+export { QueryInvalidator } from './queryInvalidator';
 
 export {
   QueryKeyBuilder,
@@ -22,22 +26,9 @@ export type {
   QueryKeyPart,
 } from './queryKeyFactory';
 
-export { QueryInvalidator } from './queryInvalidator';
-
 export {
   OptimisticUpdate,
   createOptimisticUpdate,
   createListOptimisticUpdate,
   createDetailOptimisticUpdate,
 } from './optimisticUpdates';
-
-export const queryKeys = {
-  auth: authKeys,
-  items: itemKeys,
-  comments: commentKeys,
-  notifications: notificationKeys,
-};
-
-export type QueryKeys = typeof queryKeys;
-
-export default queryKeys;

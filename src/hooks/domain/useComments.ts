@@ -1,9 +1,8 @@
-
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { commentsService } from '@/api';
 import { useToastStore } from '@/store';
 import { commentKeys } from '@/query-keys';
-import { useQueryInvalidator, useOptimisticUpdate } from '../infrastructure/useQueryUtils';
+import { useQueryInvalidator, useOptimisticUpdate } from '@/hooks/infrastructure/useQueryUtils';
 import type {
   Comment,
   CommentCreateRequest,
@@ -12,10 +11,10 @@ import type {
 } from '@/types/comment';
 import type { PaginationParams, ApiError } from '@/types/api';
 
-export const useComments = (itemId: string, params?: PaginationParams) =&gt; {
+export const useComments = (itemId: string, params?: PaginationParams) => {
   return useQuery({
     queryKey: commentKeys.item(itemId).list(params),
-    queryFn: async () =&gt; {
+    queryFn: async () => {
       const response = await commentsService.getComments(itemId, params);
       return response.data;
     },
@@ -24,10 +23,10 @@ export const useComments = (itemId: string, params?: PaginationParams) =&gt; {
   });
 };
 
-export const useComment = (commentId: string) =&gt; {
+export const useComment = (commentId: string) => {
   return useQuery({
     queryKey: commentKeys.detail(commentId),
-    queryFn: async () =&gt; {
+    queryFn: async () => {
       const response = await commentsService.getComment(commentId);
       return response.data;
     },
@@ -36,16 +35,16 @@ export const useComment = (commentId: string) =&gt; {
   });
 };
 
-export const useCreateComment = () =&gt; {
+export const useCreateComment = () => {
   const invalidator = useQueryInvalidator();
   const { addToast } = useToastStore();
-  
+
   return useMutation({
-    mutationFn: async (request: CommentCreateRequest) =&gt; {
+    mutationFn: async (request: CommentCreateRequest) => {
       const response = await commentsService.createComment(request);
       return response.data;
     },
-    onSuccess: (data) =&gt; {
+    onSuccess: (data) => {
       invalidator.comments.invalidateItemComments(data.itemId);
       addToast({
         type: 'success',
@@ -53,7 +52,7 @@ export const useCreateComment = () =&gt; {
         message: 'Your comment has been posted.',
       });
     },
-    onError: (error: ApiError) =&gt; {
+    onError: (error: ApiError) => {
       addToast({
         type: 'error',
         title: 'Failed',
@@ -63,10 +62,10 @@ export const useCreateComment = () =&gt; {
   });
 };
 
-export const useUpdateComment = () =&gt; {
+export const useUpdateComment = () => {
   const invalidator = useQueryInvalidator();
   const { addToast } = useToastStore();
-  
+
   return useMutation({
     mutationFn: async ({
       commentId,
@@ -74,11 +73,11 @@ export const useUpdateComment = () =&gt; {
     }: {
       commentId: string;
       request: CommentUpdateRequest;
-    }) =&gt; {
+    }) => {
       const response = await commentsService.updateComment(commentId, request);
       return response.data;
     },
-    onSuccess: (data) =&gt; {
+    onSuccess: (data) => {
       invalidator.comments.invalidateItemComments(data.itemId);
       invalidator.comments.invalidateComment(data.id);
       addToast({
@@ -87,7 +86,7 @@ export const useUpdateComment = () =&gt; {
         message: 'Your comment has been updated.',
       });
     },
-    onError: (error: ApiError) =&gt; {
+    onError: (error: ApiError) => {
       addToast({
         type: 'error',
         title: 'Update failed',
@@ -97,16 +96,16 @@ export const useUpdateComment = () =&gt; {
   });
 };
 
-export const useDeleteComment = () =&gt; {
+export const useDeleteComment = () => {
   const invalidator = useQueryInvalidator();
   const { addToast } = useToastStore();
-  
+
   return useMutation({
-    mutationFn: async ({ commentId, itemId }: { commentId: string; itemId: string }) =&gt; {
+    mutationFn: async ({ commentId, itemId }: { commentId: string; itemId: string }) => {
       await commentsService.deleteComment(commentId);
       return { commentId, itemId };
     },
-    onSuccess: (data) =&gt; {
+    onSuccess: (data) => {
       invalidator.comments.invalidateItemComments(data.itemId);
       addToast({
         type: 'success',
@@ -114,7 +113,7 @@ export const useDeleteComment = () =&gt; {
         message: 'Your comment has been deleted.',
       });
     },
-    onError: (error: ApiError) =&gt; {
+    onError: (error: ApiError) => {
       addToast({
         type: 'error',
         title: 'Delete failed',
@@ -124,24 +123,24 @@ export const useDeleteComment = () =&gt; {
   });
 };
 
-export const useLikeComment = () =&gt; {
+export const useLikeComment = () => {
   const invalidator = useQueryInvalidator();
   const optimisticUpdate = useOptimisticUpdate();
   const { createToggleOptimisticUpdate } = optimisticUpdate;
-  
+
   return useMutation({
-    mutationFn: async ({ commentId, itemId }: { commentId: string; itemId: string }) =&gt; {
+    mutationFn: async ({ commentId, itemId }: { commentId: string; itemId: string }) => {
       await commentsService.likeComment(commentId);
       return { commentId, itemId };
     },
-    ...createToggleOptimisticUpdate&lt;Comment, { commentId: string; itemId: string }&gt;({
-      getQueryKey: (variables) =&gt; commentKeys.detail(variables.commentId),
-      updater: (data) =&gt; ({
+    ...createToggleOptimisticUpdate<Comment, { commentId: string; itemId: string }>({
+      getQueryKey: (variables) => commentKeys.detail(variables.commentId),
+      updater: (data) => ({
         ...data,
         hasLiked: true,
         likeCount: data.likeCount + 1,
       }),
-      onSettled: (data, error, variables) =&gt; {
+      onSettled: (data, error, variables) => {
         invalidator.comments.invalidateComment(variables.commentId);
         invalidator.comments.invalidateItemComments(variables.itemId);
       },
@@ -149,24 +148,24 @@ export const useLikeComment = () =&gt; {
   });
 };
 
-export const useUnlikeComment = () =&gt; {
+export const useUnlikeComment = () => {
   const invalidator = useQueryInvalidator();
   const optimisticUpdate = useOptimisticUpdate();
   const { createToggleOptimisticUpdate } = optimisticUpdate;
-  
+
   return useMutation({
-    mutationFn: async ({ commentId, itemId }: { commentId: string; itemId: string }) =&gt; {
+    mutationFn: async ({ commentId, itemId }: { commentId: string; itemId: string }) => {
       await commentsService.unlikeComment(commentId);
       return { commentId, itemId };
     },
-    ...createToggleOptimisticUpdate&lt;Comment, { commentId: string; itemId: string }&gt;({
-      getQueryKey: (variables) =&gt; commentKeys.detail(variables.commentId),
-      updater: (data) =&gt; ({
+    ...createToggleOptimisticUpdate<Comment, { commentId: string; itemId: string }>({
+      getQueryKey: (variables) => commentKeys.detail(variables.commentId),
+      updater: (data) => ({
         ...data,
         hasLiked: false,
         likeCount: Math.max(0, data.likeCount - 1),
       }),
-      onSettled: (data, error, variables) =&gt; {
+      onSettled: (data, error, variables) => {
         invalidator.comments.invalidateComment(variables.commentId);
         invalidator.comments.invalidateItemComments(variables.itemId);
       },
@@ -174,16 +173,16 @@ export const useUnlikeComment = () =&gt; {
   });
 };
 
-export const usePinComment = () =&gt; {
+export const usePinComment = () => {
   const invalidator = useQueryInvalidator();
   const { addToast } = useToastStore();
-  
+
   return useMutation({
-    mutationFn: async ({ commentId, itemId }: { commentId: string; itemId: string }) =&gt; {
+    mutationFn: async ({ commentId, itemId }: { commentId: string; itemId: string }) => {
       await commentsService.pinComment(commentId);
       return { commentId, itemId };
     },
-    onSuccess: (data) =&gt; {
+    onSuccess: (data) => {
       invalidator.comments.invalidateItemComments(data.itemId);
       invalidator.comments.invalidateComment(data.commentId);
       addToast({
@@ -192,7 +191,7 @@ export const usePinComment = () =&gt; {
         message: 'The comment has been pinned.',
       });
     },
-    onError: (error: ApiError) =&gt; {
+    onError: (error: ApiError) => {
       addToast({
         type: 'error',
         title: 'Failed',
@@ -202,16 +201,16 @@ export const usePinComment = () =&gt; {
   });
 };
 
-export const useUnpinComment = () =&gt; {
+export const useUnpinComment = () => {
   const invalidator = useQueryInvalidator();
   const { addToast } = useToastStore();
-  
+
   return useMutation({
-    mutationFn: async ({ commentId, itemId }: { commentId: string; itemId: string }) =&gt; {
+    mutationFn: async ({ commentId, itemId }: { commentId: string; itemId: string }) => {
       await commentsService.unpinComment(commentId);
       return { commentId, itemId };
     },
-    onSuccess: (data) =&gt; {
+    onSuccess: (data) => {
       invalidator.comments.invalidateItemComments(data.itemId);
       invalidator.comments.invalidateComment(data.commentId);
       addToast({
@@ -220,7 +219,7 @@ export const useUnpinComment = () =&gt; {
         message: 'The comment has been unpinned.',
       });
     },
-    onError: (error: ApiError) =&gt; {
+    onError: (error: ApiError) => {
       addToast({
         type: 'error',
         title: 'Failed',
@@ -230,9 +229,9 @@ export const useUnpinComment = () =&gt; {
   });
 };
 
-export const useReportComment = () =&gt; {
+export const useReportComment = () => {
   const { addToast } = useToastStore();
-  
+
   return useMutation({
     mutationFn: async ({
       commentId,
@@ -240,17 +239,17 @@ export const useReportComment = () =&gt; {
     }: {
       commentId: string;
       request: CommentReportRequest;
-    }) =&gt; {
+    }) => {
       await commentsService.reportComment(commentId, request);
     },
-    onSuccess: () =&gt; {
+    onSuccess: () => {
       addToast({
         type: 'success',
         title: 'Report submitted',
         message: 'Thank you for your report. We will review it shortly.',
       });
     },
-    onError: (error: ApiError) =&gt; {
+    onError: (error: ApiError) => {
       addToast({
         type: 'error',
         title: 'Failed',
@@ -259,4 +258,3 @@ export const useReportComment = () =&gt; {
     },
   });
 };
-

@@ -102,6 +102,7 @@ export interface Item {
   isVerified: boolean;
   isFeatured: boolean;
   isAnonymous: boolean;
+  isBookmarked?: boolean;
   
   createdAt: string;
   updatedAt: string;

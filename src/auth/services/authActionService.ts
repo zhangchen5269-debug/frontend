@@ -1,7 +1,7 @@
 import { authService } from '@/api';
-import { tokenManager } from '../TokenManager';
-import { authSyncManager } from '../AuthSyncManager';
-import { useAuthStore } from '../store/authStore';
+import { tokenManager } from '@/auth/TokenManager';
+import { authSyncManager } from '@/auth/AuthSyncManager';
+import { useAuthStore } from '@/auth/store/authStore';
 import type { LoginRequest, RegisterRequest } from '@/types/user';
 import type { ApiError } from '@/types/api';
 
